@@ -1,0 +1,19 @@
+##fileformat=VCFv4.3
+##reference=file:Csativa_OttoII.HAP1.split_XY_regions.fa
+##contig=<ID=Chr01,length=67761068>
+##contig=<ID=Chr02,length=84124534>
+##contig=<ID=Chr03,length=86468383>
+##contig=<ID=Chr04,length=83643696>
+##contig=<ID=Chr05,length=81508025>
+##contig=<ID=Chr06,length=83279347>
+##contig=<ID=Chr07,length=68164545>
+##contig=<ID=Chr08,length=55703800>
+##contig=<ID=Chr09,length=67042800>
+##contig=<ID=PAR,length=31421394>
+##contig=<ID=Yspecific,length=82495949>
+##contig=<ID=Xspecific,length=56665405>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total Depth">
+##INFO=<ID=ADS,Number=R,Type=Integer,Description="Depths for the ref and each alt allele in the order listed">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##FORMAT=<ID=RA,Number=1,Type=String,Description="Reference allele read depth">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths for the ref and alt alleles in the order listed">

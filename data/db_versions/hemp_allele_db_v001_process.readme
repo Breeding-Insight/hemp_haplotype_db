@@ -1,0 +1,190 @@
+Wed Apr  8 15:12:56 EDT 2026
+
+ --- Scripts, files, and parameters used ---
+# Report: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_P00_validation/data/Report-DHe25-10558/DHe25-10558_MADC.csv
+
+# 1). Preparing marker ID LUT
+[WARNING] Chr01_031862923 has identical Ref and Alt sequences.
+[WARNING] Chr01_065162026 has identical Ref and Alt sequences.
+[WARNING] Chr02_003097601 has identical Ref and Alt sequences.
+[WARNING] Chr02_007883205 has identical Ref and Alt sequences.
+[WARNING] Chr02_008260770 has identical Ref and Alt sequences.
+[WARNING] Chr02_059343471 has identical Ref and Alt sequences.
+[WARNING] Chr02_060018822 has identical Ref and Alt sequences.
+[WARNING] Chr02_067191065 has identical Ref and Alt sequences.
+[WARNING] Chr03_005401086 has identical Ref and Alt sequences.
+[WARNING] Chr03_006640985 has identical Ref and Alt sequences.
+[WARNING] Chr03_020301667 has identical Ref and Alt sequences.
+[WARNING] Chr03_041264260 has identical Ref and Alt sequences.
+[WARNING] Chr03_072099016 has identical Ref and Alt sequences.
+[WARNING] Chr04_006419029 has identical Ref and Alt sequences.
+[WARNING] Chr04_010879257 has identical Ref and Alt sequences.
+[WARNING] Chr04_011532278 has identical Ref and Alt sequences.
+[WARNING] Chr04_015157623 has identical Ref and Alt sequences.
+[WARNING] Chr04_036350922 has identical Ref and Alt sequences.
+[WARNING] Chr04_042559873 has identical Ref and Alt sequences.
+[WARNING] Chr04_048217972 has identical Ref and Alt sequences.
+[WARNING] Chr04_068236327 has identical Ref and Alt sequences.
+[WARNING] Chr04_068770230 has identical Ref and Alt sequences.
+[WARNING] Chr04_078952610 has identical Ref and Alt sequences.
+[WARNING] Chr05_029360909 has identical Ref and Alt sequences.
+[WARNING] Chr05_046965619 has identical Ref and Alt sequences.
+[WARNING] Chr05_056643176 has identical Ref and Alt sequences.
+[WARNING] Chr06_007517316 has identical Ref and Alt sequences.
+[WARNING] Chr06_028853836 has identical Ref and Alt sequences.
+[WARNING] Chr06_056050808 has identical Ref and Alt sequences.
+[WARNING] Chr06_077987022 has identical Ref and Alt sequences.
+[WARNING] Chr06_078388943 has identical Ref and Alt sequences.
+[WARNING] Chr07_038321509 has identical Ref and Alt sequences.
+[WARNING] Chr07_050068523 has identical Ref and Alt sequences.
+[WARNING] Chr07_055440162 has identical Ref and Alt sequences.
+[WARNING] Chr07_055474112 has identical Ref and Alt sequences.
+[WARNING] Chr07_063848935 has identical Ref and Alt sequences.
+[WARNING] Chr08_012068329 has identical Ref and Alt sequences.
+[WARNING] Chr08_021137356 has identical Ref and Alt sequences.
+[WARNING] Chr08_022920585 has identical Ref and Alt sequences.
+[WARNING] Chr08_042978633 has identical Ref and Alt sequences.
+[WARNING] Chr08_054200520 has identical Ref and Alt sequences.
+[WARNING] Chr09_004598891 has identical Ref and Alt sequences.
+[WARNING] PAR_009481085 has identical Ref and Alt sequences.
+[WARNING] PAR_014556857 has identical Ref and Alt sequences.
+[WARNING] PAR_029451713 has identical Ref and Alt sequences.
+[WARNING] Yspecific_055199615 has identical Ref and Alt sequences.
+[INFO] Number of identical Ref and Alt sequences:  46
+[INFO] Number of anchor variants with different marker names (Duplicate markers): 0
+[INFO] Number of markers in probe design file: 3086
+[INFO] Number of markers with valid Ref and Alt sequences: 3040
+[INFO] Prepared LUT "/Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut.csv" with 3040 entries
+
+# 2). Update snpIDs in DArTag report
+  # Updating SNP IDs in MADC report
+Number of SNP IDs in the lookup table: 3040
+[INFO] Number of markers with snpIDs updated:  3040
+[INFO] Markers not in lookup table and their associated MADC records are not written to the output: 46
+Chr01_031862923    
+Chr01_065162026    
+Chr02_003097601    
+Chr02_007883205    
+Chr02_008260770    
+Chr02_059343471    
+Chr02_060018822    
+Chr02_067191065    
+Chr03_005401086    
+Chr03_006640985    
+Chr03_020301667    
+Chr03_041264260    
+Chr03_072099016    
+Chr04_006419029    
+Chr04_010879257    
+Chr04_011532278    
+Chr04_015157623    
+Chr04_036350922    
+Chr04_042559873    
+Chr04_048217972    
+Chr04_068236327    
+Chr04_068770230    
+Chr04_078952610    
+Chr05_029360909    
+Chr05_046965619    
+Chr05_056643176    
+Chr06_007517316    
+Chr06_028853836    
+Chr06_056050808    
+Chr06_077987022    
+Chr06_078388943    
+Chr07_038321509    
+Chr07_050068523    
+Chr07_055440162    
+Chr07_055474112    
+Chr07_063848935    
+Chr08_012068329    
+Chr08_021137356    
+Chr08_022920585    
+Chr08_042978633    
+Chr08_054200520    
+Chr09_004598891    
+PAR_009481085    
+PAR_014556857    
+PAR_029451713    
+Yspecific_055199615
+
+# 3). Prepare sfetch coordinates of flanking sequences based on panel probe design file[INFO] Loaded 12 chromosome length(s) from /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/ref/Csativa_OttoII.HAP1.split_XY_regions.fa.len
+[INFO] Loaded 3040 marker ID(s) from /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_P00_validation/data/Report-DHe25-10558/DHe25-10558_MADC_snpID.csv
+[INFO] Wrote 3040 record(s) to /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut_f150bp_sfetchKeys.txt
+
+# 4). Fetch flanking sequences
+# 5). Prepare Ref and Alt allele sequences - longer than the amplicon size
+[INFO] Number of markers with Ref and Alt swapped:  0
+[INFO] No Ref and Alt swapped markers found
+
+
+
+Building a new DB, current time: 04/08/2026 15:15:18
+New DB name:   /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut_f150bp_sfetchKeys_ref_alt.fa
+New DB title:  /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut_f150bp_sfetchKeys_ref_alt.fa
+Sequence type: Nucleotide
+Deleted existing Nucleotide BLAST database named /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut_f150bp_sfetchKeys_ref_alt.fa
+Keep MBits: T
+Maximum file size: 1000000000B
+Adding sequences from FASTA; added 6080 sequences in 0.154616 seconds.
+
+
+
+# 6). Extract amplicon sequences of Ref and Alt alleles from MADC report
+[INFO] Number of marker loci containing IUPAC codes:  7
+
+# 7). BLAST Ref and Alt amplicon sequences from MADC report to flanking sequences
+
+# 8). Determine alignment orientation between amplicon vs. flanking sequences,# based on which update flanking sequences to the amplicon orientation
+  # Running db05_determine_alleleOri_from_blast_AND_update_f180bp_v1.py on /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_P00_validation/data/Report-DHe25-10558/DHe25-10558_MADC_snpID_ref_alt_amplicons.fa.f150bp.bn
+  # Number of Ref and Alt alleles:  6080
+  # Number of marker loci on PLUS strand:  1551
+  # Number of marker loci on MINUS strand:  1489
+
+# 9). Rerun BLAST against the updated flanking sequences
+
+
+Building a new DB, current time: 04/08/2026 15:15:24
+New DB name:   /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut_f150bp_sfetchKeys_ref_alt_rev.fa
+New DB title:  /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut_f150bp_sfetchKeys_ref_alt_rev.fa
+Sequence type: Nucleotide
+Deleted existing Nucleotide BLAST database named /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut_f150bp_sfetchKeys_ref_alt_rev.fa
+Keep MBits: T
+Maximum file size: 1000000000B
+Adding sequences from FASTA; added 6080 sequences in 0.112245 seconds.
+
+
+
+# 10). Get sfetch keys for the amplicons (because the 3 end of some amplicons are inaccurate)
+  # Running db07_generate_ref_alt_sfetch_keys_from_blast_v1.1.py on /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_P00_validation/data/Report-DHe25-10558/DHe25-10558_MADC_snpID_ref_alt_amplicons.fa.f150bp_rev.bn
+  # Extract unique hits for queries
+     # Number of ref blast_unique:  3040
+     # Number of alt blast_unique:  3040
+  # Total records written out:  6080
+
+# 11). Get the amplicon sequences from the flanking sequences
+Creating SSI index for /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut_f150bp_sfetchKeys_ref_alt_rev.fa...    done.
+Indexed 6080 sequences (6080 names).
+SSI index written to file /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut_f150bp_sfetchKeys_ref_alt_rev.fa.ssi
+
+# 12). Check if there are identical Ref sequences from different marker loci
+  # Get Ref allele sequences only
+  # Check sequence identity and output those with >95% identity and >99% coverage using MMseqs
+  # Extract highly similar non-self-pairing pairs
+  # Check if the non-self-pairing file is empty
+  # File is empty.
+
+# 13) Copy allele fasta and match count lut to db directory
+
+# 14) Make blastdb
+
+
+Building a new DB, current time: 04/08/2026 15:15:31
+New DB name:   /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/db_version/hemp_allele_db_v001.fa
+New DB title:  /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/db_version/hemp_allele_db_v001.fa
+Sequence type: Nucleotide
+Keep MBits: T
+Maximum file size: 1000000000B
+Adding sequences from FASTA; added 6080 sequences in 0.105874 seconds.
+
+
