@@ -1,0 +1,180 @@
+Sun Dec 13 20:13:50 2026
+
+ --- Scripts, files, and parameters used ---
+  panel                       hemp
+  report                      /Users/dongyan.zhao/PycharmProjects/trial_projects/dartag_crossspecies_synthesis/data/processed/hemp/madcats_v0.14.0/hemp_DHe25-10558/hemp_DHe25-10558_MADC.csv
+  project id / descriptor     DHe25-10558 / P00_DHe25-10558_6plates
+  first sample column         17
+  marker ID lut               /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut.csv
+  flip Ref/Alt list           -
+  duplicate-tag list          -
+  db repo                     /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db  (commit f711c3b)
+  starting db                 hemp_allele_db_v003.fa + hemp_allele_db_v003_matchCnt_lut.txt
+  new db if new alleles       hemp_allele_db_v004.fa
+  hapSearch folder            /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/hapSearch
+  latest hapPA matrix         none (this run's matrix becomes the first)
+  design / sequencing length  109 / 109  (cutadapt skipped)
+  insert-size column          -
+  min samples / reads         1 / 10
+  BLAST coverage / identity   80% / 80%
+  allele type ground truth    report
+  HapApp_utils                /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/HapApp_utils  (commit ed3d5ea)
+  run folder                  /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350
+
+  report copied to the run folder: /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC.csv
+
+# 0). Update snpIDs to Chr_00xxxxxxx format in MADC
+  $ /Library/Frameworks/Python.framework/Versions/3.9/bin/python3 /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/HapApp_utils/scripts/RefMatch_AltMatch_Other/step00_madc_update_snpID_v1.1.py /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut.csv /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC.csv
+    Number of SNP IDs in the lookup table: 3040
+
+# 1). Remove duplicate tags
+  no duplicate-tag list for this panel; skipped
+
+# 2). Check for duplicate alleles (same microhaplotype under different IDs)
+  $ /Library/Frameworks/Python.framework/Versions/3.9/bin/python3 /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/HapApp_utils/scripts/RefMatch_AltMatch_Other/step00_check_allele_uniqueness.py /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID.csv 17
+    [INFO] There are no duplicated alleles in this MADC report
+  no duplicates found in the MADC file
+
+# 3). Filter alleles with missing data; extract RefMatch/AltMatch alleles
+  $ /Library/Frameworks/Python.framework/Versions/3.9/bin/python3 /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/HapApp_utils/scripts/RefMatch_AltMatch_Other/step01_filter_missing_AND_ext_matchAlleles_from_madc_v1.py /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID.csv --lut /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/flankseq/DArTag_Submission_Hemp_20260224_snpID_lut.csv --min_samples 1 --min_reads 10 --first_sample_col 17 --split_by_colID 
+    
+    [INFO] Extract RefMatch, AltMatch, and Other alleles for determining allele identity and assigning IDs
+    [INFO] Retain an allele based on whichever is smaller below:
+    [INFO]   * At least 1 samples, each having >= 10 reads
+    [INFO]   * At least 5% samples, each having >= 10 reads
+    [INFO] Number of non-Ref/Alt allele DISCARDED: 0
+    [INFO] Number of non-Ref/Alt allele RETAINED: 22336
+    
+    [INFO] Writing all alleles to single file: /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_match.fa
+
+# 4). Remove adapters with cutadapt
+  design length >= sequencing length: cutadapt not needed
+
+# 5). Check for duplicate alleles after cutadapt; update sequences and read counts
+  no cutadapt output; skipped
+
+# 6a). Make the BLAST database
+  $ makeblastdb -in /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003.fa -dbtype nucl
+    
+    
+    Building a new DB, current time: 12/13/2026 20:13:54
+    New DB name:   /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003.fa
+    New DB title:  /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003.fa
+    Sequence type: Nucleotide
+    Deleted existing Nucleotide BLAST database named /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003.fa
+    Keep MBits: T
+    Maximum file size: 1000000000B
+    Adding sequences from FASTA; added 29465 sequences in 0.572206 seconds.
+    
+    
+
+# 6b). BLAST RefMatch and AltMatch against the allele db
+  $ blastn -task blastn-short -dust no -soft_masking false -db /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003.fa -query /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_match.fa -out /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_match.fa.alleledb.bn -evalue 1e-5 -num_threads 6 -max_target_seqs 15 -outfmt 6 qseqid qlen qstart qend sseqid slen sstart send length qcovs pident evalue
+
+# 7). Determine the status of RefMatch/AltMatch and assign fixed IDs
+  $ /Library/Frameworks/Python.framework/Versions/3.9/bin/python3 /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/HapApp_utils/scripts/RefMatch_AltMatch_Other/step05_parse_madc_matchAlleles_blastn.py /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003_matchCnt_lut.txt /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003.fa /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_tmp_rename.csv /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_match.fa.alleledb.bn 109 --read_col 17 --cov_threshold 80 --iden_threshold 80 --allele-type-ground-truth report
+    
+    ---------
+    [INFO] Processed on 2026-12-13, 20:14:28
+      # DArTag report with alleles assigned temporary names: /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_tmp_rename.csv
+      # Counts of non-Ref/Alt alleles: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003_matchCnt_lut.txt
+      # Current fasta db containing existing alleles: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003.fa
+      # Coverage and identity thresholds for BLASTN hits to be retained:
+        - Minimum coverage threshold:  80.0
+        - Minimum identity threshold:  80.0
+      # Allele-type ground truth on class disagreement:  report
+    
+    [INFO] Number of unique BLAST queries written out: 22336
+    
+    [INFO] Analyze BLAST results of the non-Ref/Alt alleles in this report:
+      # allele_type_ground_truth = report
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr05_042878445|RefMatch_tmp_0002', '109', '1', '104', 'Chr05_042878445|AltMatch_0007', '109', '1', '109', '109', '95', '94.495', '3.57e-43']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr04_062089857|AltMatch_tmp_0001', '109', '1', '109', 'Chr04_062089857|RefMatch_0006', '109', '1', '109', '109', '100', '95.413', '1.46e-45']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr04_062089857|AltMatch_tmp_0002', '109', '1', '109', 'Chr04_062089857|RefMatch_0006', '109', '1', '109', '109', '100', '96.330', '6.01e-48']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr04_062089857|AltMatch_tmp_0003', '109', '1', '109', 'Chr04_062089857|RefMatch_0006', '109', '1', '109', '109', '100', '96.330', '6.01e-48']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr04_062089857|AltMatch_tmp_0004', '109', '1', '109', 'Chr04_062089857|RefMatch_0008', '109', '1', '109', '109', '100', '95.413', '1.46e-45']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr04_062089857|AltMatch_tmp_0005', '109', '1', '109', 'Chr04_062089857|RefMatch_0008', '109', '1', '109', '109', '100', '96.330', '6.01e-48']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr04_062089857|AltMatch_tmp_0006', '109', '1', '109', 'Chr04_062089857|RefMatch_0008', '109', '1', '109', '109', '100', '98.165', '1.01e-52']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr04_062089857|AltMatch_tmp_0007', '109', '1', '109', 'Chr04_062089857|RefMatch_0008', '109', '1', '109', '109', '100', '96.330', '6.01e-48']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr05_040041498|AltMatch_tmp_0001', '109', '1', '109', 'Chr05_040041498|RefMatch_0007', '109', '1', '109', '109', '100', '96.330', '6.01e-48']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr03_062835570|AltMatch_tmp_0002', '109', '1', '102', 'Chr03_062835570|Other_0002', '109', '1', '109', '109', '94', '92.661', '1.36e-39']
+      [INFO] Cross-lineage near-match at correct marker (kept as new allele, ground_truth=report): ['Chr03_082514209|RefMatch_tmp_0003', '109', '1', '109', 'Chr03_082514209|AltMatch_0004', '109', '1', '109', '109', '100', '94.495', '3.57e-43']
+      # Number of non-Ref/Alt alleles with fixed ID assigned: 22232
+        - Number already existing in the database: 22105
+        - Number of NEW alleles found in this report: 127
+      # Number of alleles discarded because of low BLAST sequence coverage/identity: 104
+      # Number of db alleles relabeled to the temp allele's class (exact-match type correction): 70
+        - Number of temp alleles involved: 70
+      # Number of cross-lineage near-matches kept as new alleles (previously discarded): 11
+    
+    [INFO] Wrote exact-match db-allele type-mismatch corrections to: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003_exact_match_type_corrections.csv
+      # Number of correction rows: 70
+    
+    [INFO] Wrote db vs. report type-mismatched alleles minting log to: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003_mismatchedType_alleles.csv
+      # Number of rows: 11
+    
+    [INFO] Assign fixed allele IDs to non-Ref/Alt alleles in this report:
+    
+    [INFO] Report with fixed allele IDs assigned to non-Ref/Alt alleles:
+      # Number of non-Ref/Alt alleles assigned fixed IDs:  22232
+      # Number of non-Ref/Alt alleles discarded because of low coverage/identity or same sequences:  104
+    
+    
+    [INFO] Update match allele cnt LUT with new allele counts for RefMatch and AltMatch:
+      # Existing allele COUNT database:  /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003_matchCnt_lut.txt
+      # Updated allele COUNT database:  /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v004_matchCnt_lut.txt
+    
+    [INFO] Update allele SEQUENCE database (FASTA) with new non-Ref/Alt alleles:
+      # Existing allele SEQUENCE database: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v003.fa
+        - Number of allele sequences in existing database: 29465
+        - Number of relabeled (type-corrected) entries removed: 70
+      # Updated allele SEQUENCE database: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v004.fa
+        - Number of allele sequences in the updated database: 29522
+
+# 8). Is there a new db version?
+  new db version after adding novel alleles: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v004.fa
+  $ makeblastdb -in /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v004.fa -dbtype nucl
+    
+    
+    Building a new DB, current time: 12/13/2026 20:14:37
+    New DB name:   /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v004.fa
+    New DB title:  /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v004.fa
+    Sequence type: Nucleotide
+    Keep MBits: T
+    Maximum file size: 1000000000B
+    Adding sequences from FASTA; added 29522 sequences in 0.544148 seconds.
+    
+    
+
+# 9). Check the new db for duplicate alleles
+  $ /Library/Frameworks/Python.framework/Versions/3.9/bin/python3 /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/HapApp_utils/scripts/RefMatch_AltMatch_Other/step06_check_db_allele_uniqueness_v1.py /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v004.fa
+    # Number of microhaplotypes: 29522
+    # Number of unique microhaplotypes: 29522
+    # Number of microhaplotypes need removal: 0
+    []
+    # No duplicate microhaplotypes in current db: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v004.fa
+
+# 10/11). Remove duplicates if any; add the code version to the MADC
+  no duplicate alleles in the new db
+  code version added: /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_rename_v2.csv
+
+# 12). Tidy up
+
+# 13). Microhaplotype presence/absence matrix for this report
+  $ /Library/Frameworks/Python.framework/Versions/3.9/bin/python3 /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/HapApp_utils/scripts/hapPA/util_haplotype_presence_absence_matrix.py --madc /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_rename.csv --descriptor P00_DHe25-10558_6plates --read_threshold 10
+    [INFO] Loading data from /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_rename.csv
+    [INFO] Converting data to numeric formats
+    [INFO] Applying read threshold of 10
+    [INFO] Writing haplotype status to /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_rename_hapStatus.csv
+    [INFO] Writing haplotype presence/absence summary to /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_rename_hapPA.csv
+    [INFO] Processing complete.
+
+# 14/15). Copy the sample haplotype status to the db's hapSearch folder
+
+# 16/17). Presence/absence matrix across all projects
+  /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/hapSearch/hapPA/hemp_allele_db_v004_DHe25-10558_hapPA.csv
+
+###### Done ######
+  MADC with fixed allele IDs: /Users/dongyan.zhao/PycharmProjects/BI/HapApp_utils_mac/runs/hemp/DHe25-10558_20261213-201350/hemp_DHe25-10558_MADC_snpID_rename.csv
+  db: hemp_allele_db_v004.fa
+  process readme: /Users/dongyan.zhao/PycharmProjects/BI/hemp_dartag_00_microhaplotype_db/data/versions/hemp_allele_db_v004_process.readme
