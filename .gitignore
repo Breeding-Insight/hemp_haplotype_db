@@ -14,3 +14,15 @@ code
 data/ref
 notes
 hapSearch
+# BLAST index files (rebuilt by HapApp)
+*.nhr
+*.nin
+*.nsq
+*.nal
+*.ndb
+*.not
+*.ntf
+*.nto
+*.njs
+*.nos
+*.nog
