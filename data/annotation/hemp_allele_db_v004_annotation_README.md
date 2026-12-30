@@ -1,6 +1,6 @@
 # Paralogy annotation of hemp_allele_db_v004
 
-Made 2026-12-29 by `code/paralog_db_annotation.py` (dartag_crossspecies_synthesis), from ParalogApp DB placement run
+Made 2026-12-30 by `code/paralog_db_annotation.py` (dartag_crossspecies_synthesis), from ParalogApp DB placement run
 `hemp_allele_db_v004_20261223-111832` and the multi-copy flag (`code/paralog_multicopy_flag.py`). Reference genome: data/reference/hemp/Csativa_OttoII.HAP1.split_XY_regions.fa.
 
 ## Files
